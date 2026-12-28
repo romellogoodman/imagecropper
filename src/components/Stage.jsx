@@ -10,7 +10,7 @@ const ARROWS = {
 };
 
 // The photo under a fixed frame. Drag, scroll, pinch or use the keyboard.
-export default function Stage({ photo, crop, setCrop }) {
+export default function Stage({ photo, crop, setCrop, grid }) {
   const [room, setRoom] = useState({ width: 0, height: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const stage = useRef(null);
@@ -104,7 +104,7 @@ export default function Stage({ photo, crop, setCrop }) {
       />
       <div
         className="stage__frame"
-        style={{ width: frame, height: frame / ratio }}
+        style={{ width: frame, height: frame / ratio, "--grid": grid }}
       />
     </div>
   );

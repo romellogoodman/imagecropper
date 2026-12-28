@@ -27,6 +27,12 @@ const FORMATS = [
   ["png", ".png"],
   ["jpeg", ".jpg"],
 ];
+// Lines over the photo, in cells per side. Multiples of 3 keep the thirds.
+const GRIDS = [
+  [3, "3 × 3"],
+  [6, "6 × 6"],
+  [12, "12 × 12"],
+];
 // The longest side, in pixels
 const SIZES = [
   [null, "Full"],
@@ -42,6 +48,7 @@ function App() {
   const { photo, crop, setCrop, choose, remove } = usePhoto(setNotice);
   const [format, setFormat] = useSetting("format", "png", isOneOf(FORMATS));
   const [longest, setLongest] = useSetting("size", null, isOneOf(SIZES));
+  const [grid, setGrid] = useSetting("grid", 3, isOneOf(GRIDS));
   const [isDropping, setIsDropping] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const fileInput = useRef(null);
@@ -184,6 +191,15 @@ function App() {
                 </p>
               </Section>
 
+              <Section label="Grid">
+                <Choice
+                  label="Grid"
+                  options={GRIDS}
+                  value={grid}
+                  onChange={setGrid}
+                />
+              </Section>
+
               <Section label="Longest side" meta="px">
                 <Choice
                   label="Longest side in pixels"
@@ -220,7 +236,7 @@ function App() {
 
       <main className="editor__main">
         {photo ? (
-          <Stage photo={photo} crop={crop} setCrop={setCrop} />
+          <Stage photo={photo} crop={crop} setCrop={setCrop} grid={grid} />
         ) : (
           <button
             type="button"
