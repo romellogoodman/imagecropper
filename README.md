@@ -4,6 +4,7 @@ A browser tool for cropping images. Drop a photo, pick a shape, move and turn th
 
 - **Shape**: the photo's own, or 1:1, 4:5, 5:4, 2:3, 3:2, 9:16, 16:9.
 - **Position**: drag, scroll or pinch to zoom, straighten by up to 45°, turn by 90°.
+- **Grid**: 3 × 3, 6 × 6 or 12 × 12 lines over the photo, never in the export.
 - **Export**: `.png` or `.jpg`, at full size or with the longest side capped.
 
 Everything stays in the browser. React 19 + Vite, SCSS with BEM. The crop editor comes from [Photo Tile](https://github.com/romellogoodman/photo-tile).
