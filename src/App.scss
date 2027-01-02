@@ -180,11 +180,6 @@ button {
     flex-direction: column;
     gap: 6px;
     align-items: stretch;
-
-    > .text-btn {
-      align-self: flex-start;
-      margin-top: 2px;
-    }
   }
 
   &__label {
