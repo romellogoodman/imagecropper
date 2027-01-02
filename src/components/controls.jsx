@@ -54,7 +54,7 @@ export function Choice({
   );
 }
 
-export function Slider({ label, value, onChange, format = String, ...range }) {
+export function Slider({ label, value, onChange, format, ...range }) {
   return (
     <label className="sidebar__field">
       <span className="sidebar__field-label">{label}</span>
@@ -62,6 +62,7 @@ export function Slider({ label, value, onChange, format = String, ...range }) {
         type="range"
         className="sidebar__slider"
         value={value}
+        aria-valuetext={format(value)}
         onChange={(event) => onChange(Number(event.target.value))}
         {...range}
       />

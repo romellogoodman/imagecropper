@@ -15,7 +15,8 @@ Drop a photo, crop it, export it. The crop editor was copied from Photo Tile
 
 ## Conventions
 
-- Plain JS, `@/` aliases `src/`. SCSS with BEM names, all in `src/App.scss`.
+- Plain JS, `@/` aliases `src/`. SCSS with BEM names, all in `src/App.scss`
+  except the reset.
 - The look is copied from Postervg and Photo Tile (tokens, boxed fields, pinned
   footer, ruler scrollbar); each repo owns its copy. Use the tokens.
 - Browser storage is a convenience: wrap every access in try/catch and work
