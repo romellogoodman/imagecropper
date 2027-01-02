@@ -97,12 +97,8 @@ button {
 .text-btn {
   @include label;
 
-  &:hover:not(:disabled) {
+  &:hover {
     color: var(--ohmg-red);
-  }
-
-  &:disabled {
-    opacity: 0.35;
   }
 }
 
